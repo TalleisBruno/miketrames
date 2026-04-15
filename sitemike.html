@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mike Trames - Iluminação</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&display=swap');
+        
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: #000;
+            color: #fff;
+            overflow-x: hidden;
+            margin: auto;
+        }
+        
+        .logo {
+            color: #ff0000;
+            text-shadow: 0 0 10px rgba(255, 0, 0, 0.5);
+            font-weight: 900;
+            letter-spacing: 2px;
+        }
+        
+        .light-effect {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .light-effect::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,0,0,0.2) 0%, rgba(255,0,0,0) 70%);
+            transform: rotate(30deg);
+            animation: lightMove 8s infinite linear;
+        }
+        
+        @keyframes lightMove {
+            0% { transform: rotate(30deg) translateX(0); }
+            50% { transform: rotate(30deg) translateX(50px); }
+            100% { transform: rotate(30deg) translateX(0); }
+        }
+        
+        .product-card {
+            transition: all 0.3s ease;
+            border: 1px solid #333;
+        }
+        
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(255, 0, 0, 0.3);
+            border-color: #ff0000;
+        }
+        
+        .red-divider {
+            height: 3px;
+            background: linear-gradient(90deg, transparent, #ff0000, transparent);
+            margin: 2rem 0;
+        }
+        
+        .light-spot {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(255,0,0,0.3) 0%, rgba(255,0,0,0) 70%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+    </style>
+</head>
+<body class="min-h-screen">
+    <!-- Light spots background effect -->
+    <div id="lightSpots"></div>
+    
+    <!-- Header -->
+    <header class="py-6 px-4 md:px-12 lg:px-24 relative z-10">
+        <div class="container mx-auto flex justify-between items-center">
+            <h1 class="text-3xl md:text-4xl lg:text-5xl logo">MIKE TRAMES</h1>
+            <nav class="hidden md:block">
+                <ul class="flex space-x-8">
+                    <li><a href="#home" class="text-white hover:text-red-500 transition">Home</a></li>
+                    <li><a href="#products" class="text-white hover:text-red-500 transition">Produtos</a></li>
+                    <li><a href="#about" class="text-white hover:text-red-500 transition">Sobre</a></li>
+                    <li><a href="#contact" class="text-white hover:text-red-500 transition">Contato</a></li>
+                </ul>
+            </nav>
+            <button class="md:hidden text-white text-2xl">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <section id="home" class="relative py-20 px-4 md:px-12 lg:px-24 light-effect">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0">
+                <h2 class="text-4xl md:text-5xl lg:text-6xl font-bold mb-6">
+                    <span class="text-red-500">Iluminação</span> de Alta Qualidade
+                </h2>
+                <p class="text-lg text-gray-300 mb-8">
+                    Soluções em iluminação residencial e comercial com design moderno e tecnologia avançada.
+                </p>
+                <div class="flex space-x-4">
+                    <a href="#products" class="bg-red-500 hover:bg-red-600 text-white px-6 py-3 rounded-lg font-medium transition">
+                        Ver Produtos
+                    </a>
+                    <a href="#contact" class="border border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-6 py-3 rounded-lg font-medium transition">
+                        Fale Conosco
+                    </a>
+                </div>
+            </div>
+            <div class="md:w-1/2 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1516455590571-18256e5bb9ff?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Luminária moderna" 
+                     class="rounded-lg shadow-2xl w-full max-w-md object-cover h-64 md:h-96">
+            </div>
+        </div>
+    </section>
+    
+    <div class="red-divider"></div>
+    
+    <!-- Products Section -->
+    <section id="products" class="py-16 px-4 md:px-12 lg:px-24">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">
+                Nossos <span class="text-red-500">Produtos</span>
+            </h2>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Product 1 -->
+                <div class="product-card bg-gray-900 rounded-lg p-6">
+                    <div class="h-48 mb-4 overflow-hidden rounded-lg">
+                       <img src="images.jpg" 
+                             alt="Luminária de teto" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Luminária de Teto Moderna</h3>
+                    <p class="text-gray-300 mb-4">Design elegante para ambientes residenciais e comerciais.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-500 font-bold">R$ 299,90</span>
+                        <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 2 -->
+                <div class="product-card bg-gray-900 rounded-lg p-6">
+                    <div class="h-48 mb-4 overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1517991104123-1d56a6e81ed9?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Luminária de mesa" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Luminária de Mesa LED</h3>
+                    <p class="text-gray-300 mb-4">Iluminação ajustável com tecnologia LED de última geração.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-500 font-bold">R$ 189,90</span>
+                        <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+                
+                <!-- Product 3 -->
+                <div class="product-card bg-gray-900 rounded-lg p-6">
+                    <div class="h-48 mb-4 overflow-hidden rounded-lg">
+                        <img src="https://images.unsplash.com/photo-1513506003901-1e6a229e2d15?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                             alt="Lustre decorativo" 
+                             class="w-full h-full object-cover">
+                    </div>
+                    <h3 class="text-xl font-bold mb-2">Lustre Decorativo</h3>
+                    <p class="text-gray-300 mb-4">Peça central para ambientes sofisticados e requintados.</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-red-500 font-bold">R$ 599,90</span>
+                        <button class="bg-red-500 hover:bg-red-600 text-white px-4 py-2 rounded transition">
+                            Detalhes
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="text-center mt-12">
+                <a href="#" class="inline-block border border-red-500 text-red-500 hover:bg-red-500 hover:text-white px-8 py-3 rounded-lg font-medium transition">
+                    Ver Todos os Produtos
+                </a>
+            </div>
+        </div>
+    </section>
+    
+    <div class="red-divider"></div>
+    
+    <!-- About Section -->
+    <section id="about" class="py-16 px-4 md:px-12 lg:px-24">
+        <div class="container mx-auto flex flex-col md:flex-row items-center">
+            <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                <h2 class="text-3xl md:text-4xl font-bold mb-6">
+                    Sobre a <span class="text-red-500">Mike Trames</span>
+                </h2>
+                <p class="text-gray-300 mb-4">
+                    Fundada em 2010, a Mike Trames se tornou referência no mercado de iluminação, oferecendo produtos de alta qualidade e design inovador.
+                </p>
+                <p class="text-gray-300 mb-4">
+                    Nossa missão é iluminar ambientes com estilo e eficiência energética, combinando tecnologia LED de ponta com designs que complementam qualquer decoração.
+                </p>
+                <p class="text-gray-300">
+                    Com uma equipe de designers e engenheiros especializados, desenvolvemos soluções personalizadas para cada cliente, desde residências até grandes projetos comerciais.
+                </p>
+            </div>
+            <div class="md:w-1/2">
+                <img src="https://images.unsplash.com/photo-1558002038-1055907df827?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1470&q=80" 
+                     alt="Showroom de iluminação" 
+                     class="rounded-lg shadow-xl w-full object-cover h-64 md:h-96">
+            </div>
+        </div>
+    </section>
+    
+    <div class="red-divider"></div>
+    
+    <!-- Contact Section -->
+    <section id="contact" class="py-16 px-4 md:px-12 lg:px-24 bg-gray-900">
+        <div class="container mx-auto">
+            <h2 class="text-3xl md:text-4xl font-bold mb-12 text-center">
+                Entre em <span class="text-red-500">Contato</span>
+            </h2>
+            
+            <div class="flex flex-col md:flex-row">
+                <div class="md:w-1/2 mb-12 md:mb-0 md:pr-12">
+                    <h3 class="text-2xl font-bold mb-6">Informações de Contato</h3>
+                    
+                    <div class="mb-6 flex items-start">
+                        <div class="text-red-500 mr-4 mt-1">
+                            <i class="fas fa-map-marker-alt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1">Endereço</h4>
+                            <p class="text-gray-300">Rua das Luminárias, 123<br>Centro, São Paulo - SP</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6 flex items-start">
+                        <div class="text-red-500 mr-4 mt-1">
+                            <i class="fas fa-phone-alt text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1">Telefone</h4>
+                            <p class="text-gray-300">(11) 1234-5678</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mb-6 flex items-start">
+                        <div class="text-red-500 mr-4 mt-1">
+                            <i class="fas fa-envelope text-2xl"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold mb-1">Email</h4>
+                            <p class="text-gray-300">contato@miketrames.com.br</p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex space-x-4 mt-8">
+                        <a href="#" class="text-white hover:text-red-500 transition">
+                            <i class="fab fa-facebook-f text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-red-500 transition">
+                            <i class="fab fa-instagram text-2xl"></i>
+                        </a>
+                        <a href="#" class="text-white hover:text-red-500 transition">
+                            <i class="fab fa-whatsapp text-2xl"></i>
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="md:w-1/2">
+                    <form class="bg-gray-800 p-8 rounded-lg">
+                        <div class="mb-6">
+                            <label for="name" class="block text-gray-300 mb-2">Nome</label>
+                            <input type="text" id="name" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-red-500 text-white">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="email" class="block text-gray-300 mb-2">Email</label>
+                            <input type="email" id="email" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-red-500 text-white">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="phone" class="block text-gray-300 mb-2">Telefone</label>
+                            <input type="tel" id="phone" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-red-500 text-white">
+                        </div>
+                        
+                        <div class="mb-6">
+                            <label for="message" class="block text-gray-300 mb-2">Mensagem</label>
+                            <textarea id="message" rows="4" class="w-full px-4 py-3 bg-gray-700 border border-gray-600 rounded-lg focus:outline-none focus:border-red-500 text-white"></textarea>
+                        </div>
+                        
+                        <button type="submit" class="w-full bg-red-500 hover:bg-red-600 text-white py-3 rounded-lg font-medium transition">
+                            Enviar Mensagem
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="py-8 px-4 md:px-12 lg:px-24 bg-black">
+        <div class="container mx-auto flex flex-col md:flex-row justify-between items-center">
+            <div class="mb-6 md:mb-0">
+                <h2 class="text-2xl logo">MIKE TRAMES</h2>
+                <p class="text-gray-400 mt-2">Iluminando seu mundo desde 2010</p>
+            </div>
+            
+            <div class="text-gray-400 text-center md:text-right">
+                <p>&copy; 2023 Mike Trames. Todos os direitos reservados.</p>
+                <p class="mt-2">Desenvolvido com paixão pela iluminação.</p>
+            </div>
+        </div>
+    </footer>
+    
+    <script>
+        // Create dynamic light spots
+        document.addEventListener('DOMContentLoaded', function() {
+            const lightSpotsContainer = document.getElementById('lightSpots');
+            
+            for (let i = 0; i < 5; i++) {
+                const spot = document.createElement('div');
+                spot.classList.add('light-spot');
+                
+                // Random position
+                const x = Math.random() * 100;
+                const y = Math.random() * 100;
+                
+                spot.style.left = `${x}%`;
+                spot.style.top = `${y}%`;
+                
+                // Random size
+                const size = 50 + Math.random() * 100;
+                spot.style.width = `${size}px`;
+                spot.style.height = `${size}px`;
+                
+                // Random opacity
+                spot.style.opacity = 0.2 + Math.random() * 0.3;
+                
+                lightSpotsContainer.appendChild(spot);
+            }
+            
+            // Mobile menu toggle (would need more JS to fully implement)
+            const mobileMenuButton = document.querySelector('header button');
+            mobileMenuButton.addEventListener('click', function() {
+                alert('Menu mobile seria aberto aqui em uma implementação completa.');
+            });
+        });
+        
+        // Track mouse movement for light effect
+        document.addEventListener('mousemove', function(e) {
+            const lightEffect = document.querySelector('.light-effect');
+            if (lightEffect) {
+                const x = e.clientX / window.innerWidth;
+                const y = e.clientY / window.innerHeight;
+                
+                lightEffect.style.backgroundPosition = `${x * 100}% ${y * 100}%`;
+            }
+        });
+    </script>
+</body>
+</html>
